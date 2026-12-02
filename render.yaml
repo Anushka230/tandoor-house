@@ -42,7 +42,10 @@ services:
     name: tandoorhouse-dashboard
     runtime: static
     rootDir: frontend
-    buildCommand: npm ci && npx ng build --configuration production && printf '{ "apiBase": "https://tandoorhouse-dashboard-api.onrender.com" }' > dist/frontend/browser/config.json
+    buildCommand: |
+      npm ci
+      npx ng build --configuration production
+      echo '{ "apiBase": "https://tandoorhouse-dashboard-api.onrender.com" }' > dist/frontend/browser/config.json
     staticPublishPath: dist/frontend/browser
     routes:
       - type: rewrite
