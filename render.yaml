@@ -8,7 +8,7 @@ databases:
   - name: tandoorhouse-db
     databaseName: tandoorhouse
     user: tandoorhouse
-    plan: basic-256mb    # data set is ~210 MB; the free plan expires after 30 days and has no backups
+    plan: free             # FREE: expires after 30 days, no backups. Fine for a demo; upgrade (basic-256mb) before real use
 
 services:
   - type: web
@@ -16,7 +16,7 @@ services:
     runtime: docker
     dockerfilePath: ./backend/Dockerfile
     dockerContext: ./backend
-    plan: starter        # 512 MB; the 86 MB workbook import streams from disk but the free tier is too small
+    plan: free             # FREE: 512 MB, sleeps after 15 min idle (first request then takes ~1 min). Upgrade to starter for real use
     healthCheckPath: /actuator/health
     envVars:
       - key: DATABASE_URL
